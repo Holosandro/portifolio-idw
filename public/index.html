@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfólio de João Pedro Dias Magalhães - Estudante de Ciências da Computação">
+    <title>Portfólio | João Pedro Dias Magalhães</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav aria-label="Navegação Principal">
+                <a href="/" class="logo">JP</a>
+                <ul>
+                    <li><a href="#sobre">Sobre Mim</a></li>
+                    <li><a href="#projetos">Projetos</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="sobre" class="hero">
+            <div class="container">
+                <h1>Olá, eu sou <strong>João Pedro Dias Magalhães</strong></h1>
+                <p>Estudante de Ciências da Computação na Faculdade Federal de Rondônia (UNIR).</p>
+                <p>Apaixonado por tecnologia, desenvolvimento de software e resolução de problemas. Este é o meu espaço para compartilhar projetos e aprendizados.</p>
+            </div>
+        </section>
+
+        <section id="projetos" class="projects">
+            <div class="container">
+                <h2>Meus Projetos</h2>
+                <div id="project-list" class="grid">
+                    <p>Carregando projetos...</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contato" class="contact">
+            <div class="container">
+                <h2>Entre em Contato</h2>
+                <form action="/contato" method="POST" class="contact-form">
+                    <div class="form-group">
+                        <label for="nome">Nome Completo</label>
+                        <input type="text" id="nome" name="nome" required placeholder="Digite seu nome">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email" required placeholder="Digite seu e-mail">
+                    </div>
+                    <div class="form-group">
+                        <label for="mensagem">Mensagem</label>
+                        <textarea id="mensagem" name="mensagem" required placeholder="Escreva sua mensagem" rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="btn">Enviar Mensagem</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; <span id="year"></span> João Pedro Dias Magalhães. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        fetch('/api/projetos')
+            .then(res => res.json())
+            .then(projetos => {
+                const list = document.getElementById('project-list');
+                if (projetos.length === 0) {
+                    list.innerHTML = '<p>Nenhum projeto encontrado.</p>';
+                    return;
+                }
+                list.innerHTML = projetos.map(p => `
+                    <div class="card">
+                        <h3>${p.titulo}</h3>
+                        <p>${p.descricao}</p>
+                        <span class="tag">${p.tecnologia}</span>
+                    </div>
+                `).join('');
+            })
+            .catch(err => {
+                console.error(err);
+                document.getElementById('project-list').innerHTML = '<p>Erro ao carregar projetos.</p>';
+            });
+    </script>
+</body>
+</html>
